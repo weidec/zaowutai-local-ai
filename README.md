@@ -2,7 +2,7 @@
 
 **把想法做出来。** 7 个方向、23 款打开就能运行的浏览器工具；需要写作时，再叫醒随附的本机 Qwen3。不用注册、不用 API Key、不上传素材。
 
-[完整使用说明](使用说明.md) · [界面预览](界面预览.png) · [GitHub 项目调研（66 个仓库）](GitHub调研.md)
+[在线试玩（纯工具模式）](https://weidec.github.io/zaowutai-local-ai/) · [v1.0.0 Release](https://github.com/weidec/zaowutai-local-ai/releases/tag/v1.0.0) · [完整使用说明](使用说明.md) · [GitHub 项目调研（66 个仓库）](GitHub调研.md)
 
 ![造物台首页：23 款本地工具](界面预览.png)
 
@@ -35,7 +35,7 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1
 
 ### 方式 B · 直接使用纯浏览器工具
 
-只想用纯浏览器工具？直接双击 `site/index.html` 即可。所有确定性计算、文件导出和离线 GitHub 选集都不需要启动模型，也不需要 setup。
+只想用纯浏览器工具？可以直接打开 [GitHub Pages 在线版](https://weidec.github.io/zaowutai-local-ai/)，或双击 `site/index.html`。所有确定性计算、文件导出和离线 GitHub 选集都不需要启动模型，也不需要 setup。在线版不包含本地模型，所以只提供纯工具模式。
 
 需要 Node.js 24 才能复跑测试（运行应用本身不需要 Node.js）。
 
