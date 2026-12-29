@@ -1,0 +1,13 @@
+{
+  "name": "zaowutai-local-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "造物台 — 本地优先的 AI 工具箱：23 个可直接产出文件的浏览器工具 + 可选本地 Qwen3 AI",
+  "scripts": {
+    "test": "node --test tests/*.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

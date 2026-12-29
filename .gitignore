@@ -1,0 +1,11 @@
+# Large third-party runtime files and model weights are fetched by setup.ps1
+# (or included in the Release portable zip).
+engine/*.exe
+engine/*.dll
+engine/*.gguf
+work/
+node_modules/
+*.zip
+*.tmp
+.DS_Store
+Thumbs.db

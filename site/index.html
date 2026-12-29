@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>造物台 · 本地 AI 工具箱</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="studio.css">
+<script defer src="kit.js"></script>
+<script defer src="creative.js"></script>
+<script defer src="marketing.js"></script>
+<script defer src="video.js"></script>
+<script defer src="agents.js"></script>
+<script defer src="game.js"></script>
+<script defer src="three.js"></script>
+<script defer src="catalog.js"></script>
+<script defer src="prompts.js"></script>
+<script defer src="local.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div id="shade" hidden></div>
+<aside id="side">
+ <a class="brand" href="#all"><img src="mark.svg" alt="" width="34" height="34">造物台</a>
+ <nav id="nav" aria-label="主菜单"></nav>
+ <div class="sidefoot"><button data-action="help" class="navlink"><i data-icon="help"></i>使用指南</button><span class="edition">造物台　/　LOCAL 1.0</span></div>
+</aside>
+<div class="shell">
+ <header id="top">
+   <button class="sq menu" data-action="menu" aria-label="打开菜单"><i data-icon="menu"></i></button>
+   <a class="compactBrand" href="#all"><img src="mark.svg" width="31" height="31" alt="造物台"></a>
+   <div class="globalSearch"><i data-icon="search"></i><input id="query" type="search" enterkeyhint="search" placeholder="搜索工具、功能或导出格式" autocomplete="off" aria-label="搜索工具"><kbd>Ctrl K</kbd></div>
+   <div class="spacer"></div>
+   <button id="engine" data-action="status" title="查看本地 AI 状态"><span class="led"></span><span id="health">正在检查</span></button>
+   <button class="sq guide" data-action="help" aria-label="使用指南"><i data-icon="help"></i></button>
+ </header>
+ <main id="main"></main>
+</div>
+<dialog id="popup"><div id="popbody"></div></dialog>
+<div role="status" id="toaster"></div>
+<noscript>请启用 JavaScript 后重新打开造物台。</noscript>
+</body>
+</html>

@@ -1,0 +1,72 @@
+'use strict';
+const tools = new Map();
+window.registerTool=t=>tools.set(t.id,t);
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const paths={
+ all:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ star:'m12 2 3.12 6.37L22 9.43l-5.03 4.89L18.2 21 12 17.81 5.8 21l1.23-6.68L2 9.43l6.88-1.06Z',
+ github:'M9 21.7v-3.4c0-1 .2-1.5.6-1.9-3.2-.35-6.6-1.6-6.6-7.1a5.6 5.6 0 0 1 1.45-3.88A5.1 5.1 0 0 1 4.6 2s1.2-.45 4 1.43a14 14 0 0 1 6.8 0c2.8-1.88 4-1.43 4-1.43a5.1 5.1 0 0 1 .15 3.42A5.6 5.6 0 0 1 21 9.3c0 5.5-3.4 6.75-6.6 7.1.4.4.6.9.6 1.9v3.4M9 19c-3.5 1.2-4.1-1-4.8-1.8-.5-.6-.9-.8-1.6-.8',
+ spark:'M10 3c.8 6.7 2 8 8 9-6 1-7.2 2.3-8 9-.8-6.7-2-8-8-9 6-1 7.2-2.3 8-9Z M19 2v6M16 5h6M20 16v4m-2-2h4',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 4.4 2.65c-1.1.65-1.4 1-1.4 2.35m0 3v.15',
+ search:'M18.2 10.6a7.6 7.6 0 1 1-15.2 0 7.6 7.6 0 1 1 15.2 0 M16 16l5.5 5.5',
+ menu:'M3 6h18M3 12h18M3 18h18', arrow:'M5 12h14m-6-6 6 6-6 6', out:'M5 19 19 5M6 5h13v13',
+ back:'M20 12H4m6 6-6-6 6-6',close:'M6 6l12 12m0-12L6 18',list:'M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11',
+ create:'M15 5l4 4M4 20l4.5-1L21 6.5 17.5 3 5 15.5Z M13 20h8',
+ marketing:'M3 3v18h18M6 15l5-6 4 3 6-8m-6 0h6v6',
+ ads:'M3 8h5l12-5v16L8 14H3z M8 8v6m-3 0 2 7h4l-2-6 M22 9.5v3',
+ video:'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M10 8l6 4-6 4Z',
+ agent:'M6 6h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3ZM12 6V2m-1 0h2M8 11v2m8-2v2m-6 3h4M1 11v4m22-4v4',
+ game:'M7 6h10c3 0 4 3 5 10 .5 3.5-1.8 4.2-4 2l-2-2H8l-2 2c-2.2 2.2-4.5 1.5-4-2 1-7 2-10 5-10Z M6 11h4m-2-2v4m7-1h.2m2.6-2h.2',
+ three:'M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5',
+ calendar:'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM8 3v4m8-4v4M3 10h18M7 14h2m3 0h2m-7 3h2m3 0h2',
+ file:'M5 2h10l4 4v16H5ZM14 2v5h5M8 11h8M8 15h8M8 18h5',
+ check:'M9 4H5v17h14V4h-4 M9 2h6v4H9ZM8 13l3 3 5-6',
+ link:'M10 14l4-4m-5 1 5-5a4 4 0 1 1 5 5l-3 3m-8-4-3 3a4 4 0 1 0 5 5l5-5',
+ users:'M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2.5 20v-2c0-3 2.5-4 5-4h3c3 0 5 1 5 4v2M17 5c4 0 4 6 0 6m1 3c3 0 3.5 2 3.5 6',
+ chart:'M3 21h18M5 17v-5h3v5m3 0V3h3v14m3 0V8h3v9',
+ lab:'M9 3h6m-5 0v7L4 19q-1 2 1 2h14q2 0 1-2l-6-9V3M8 14h8',
+ cut:'M3 4h18v16H3z M8 4l-3 5m10-5-3 5m9-5-3 5M3 9h18m-11 3 5 2.5-5 2.5z',
+ caption:'M3 5h18v14H3zM10 10a2.5 2.5 0 1 0 0 4m8-4a2.5 2.5 0 1 0 0 4',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',
+ code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18',
+ memory:'M4 6c0-5 16-5 16 0s-16 5-16 0v12c0 5 16 5 16 0V6M4 12c0 5 16 5 16 0',
+ layers:'M12 2 2 7l10 5 10-5Zm-10 10 10 5 10-5M2 17l10 5 10-5',
+ flow:'M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4M5 16v-4h14v4',
+ dice:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 7h.5M16.5 7h.5M12 12h.5M7 17h.5m9 0h.5',
+ terrain:'M2 19 9 5l5 8 3-5 5 11ZM6 11l3 1 2-2',
+ vase:'M7 3h10c-5 8 6 9 0 18H7C1 12 12 11 7 3ZM8 7h8M6 17h12',
+ upload:'M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5',
+ down:'M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5',
+ copy:'M8 8h13v13H8zM16 5V3H3v13h2',
+ reset:'M4 11a8 8 0 1 1 2 7M4 5v6h6', play:'M6 4l13 8-13 8z',
+ stop:'M5 5h14v14H5z', ok:'M4 12l5 5L20 6', right:'m9 5 7 7-7 7', dot:'M5 12h.1m6.8 0h.1m6.8 0h.1'
+};
+const icon=(k,w=19,fill=false)=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" width="'+w+'" height="'+w+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="'+(fill?'currentColor':'none')+'"><path d="'+(paths[k]||paths.spark)+'"/></svg>';
+const groups={create:'内容创作',marketing:'营销运营',ads:'广告投放',video:'短视频',agent:'智能体',game:'游戏开发',three:'3D 建模'};
+const meta={
+ 'topic-calendar':['calendar','CSV','选题 日程 内容 日历'],
+ 'shot-planner':['cut','SRT · CSV','镜头 脚本 口播'],
+ 'agent-planner':['flow','MD · JSON','Agent 编排 任务 分工 DAG'],
+ 'campaign-scheduler':['clock','ICS · CSV','日历 营销计划'],
+ 'ad-variants':['ads','CSV','素材 广告 标题 A/B'],
+ 'terrain-mesh':['terrain','OBJ · STL','场景 模型 山 地图'],
+ 'maze-game':['game','HTML','游戏 地图 关卡 试玩'],
+ 'source-digest':['file','CSV · JSON','摘要 提炼 文章'],
+ 'utm-builder':['link','CSV','归因 网址 参数 URL'],
+ 'campaign-audit':['chart','CSV · JSON','广告 ROI ROAS CTR'],
+ 'subtitle-maker':['caption','SRT','视频 字幕 口播'],
+ 'skill-builder':['code','SKILL.md','技能 Skills Agent Markdown'],
+ 'vase-lathe':['vase','OBJ · STL','模型 花盆 3D打印'],
+ 'draft-review':['check','CSV · JSON','文章 文案 改写'],
+ 'rfm-segments':['users','CSV','客户 用户 订单'],
+ 'ab-test':['lab','CSV · JSON','AB 统计 检验 显著性'],
+ 'memory-search':['memory','JSONL','Agent 记忆 检索 memory'],
+ 'loot-lab':['dice','JSON · CSV','奖励 概率 保底'],
+ 'subtitle-fixer':['clock','SRT · CSV','时间轴 字幕 偏移'],
+ 'harness-check':['check','CJS · JSON','Agent Harness 测试 脚本'],
+ 'context-packer':['layers','JSON','Agent 上下文 Context Token'],
+ 'level-curve':['marketing','MJS · CSV','游戏 角色 经验 等级'],
+ 'obj-inspect':['three','JSON · TXT','检查 网格 3D'],
+};
